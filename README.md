@@ -88,6 +88,21 @@ Linked Home Assistant devices (one virtual device per link):
 
 Three actions are available under **Developer Tools → Actions** and in automations:
 
+### `homebox.create_item_from_device`
+
+Creates a HomeBox item for a Home Assistant device and links the two. The name, manufacturer, model, serial number and area come from the device. Home Assistant doesn't let integrations add entries to a device's menu, so run this from **Developer tools > Actions**, an automation, or a dashboard button.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `device_id` | yes | The device to add |
+| `name` | no | Item name, if not the device name |
+| `description` | no | Item description |
+| `purchase_price` | no | Defaults to 0 |
+| `image_url` | no | Photo to attach |
+| `config_entry_id` | no | Only needed with more than one HomeBox set up |
+
+The action returns the new `hb_item_id`, plus `image_warning` if the item was created but the photo upload failed. It refuses devices that are already linked.
+
 ### `homebox.add_maintenance`
 
 Creates a pending maintenance entry in HomeBox for the item linked to the given entity's device.
