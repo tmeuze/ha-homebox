@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A **Settings** step in the integration options with a switch to stop showing unlinked HomeBox items as discovered devices. It is on by default. Turning it off also dismisses pending discovery cards.
+
 ## [0.5.3] - 2026-11-24
 
 ### Fixed

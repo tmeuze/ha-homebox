@@ -82,7 +82,8 @@
                     "create_hb_item_from_ha_device": "Create and link HomeBox item from Home Assistant device",
                     "bulk_create_hb_items_from_area": "Bulk create HomeBox items from area",
                     "unlink_ha_device": "Unlink Home Assistant device and HomeBox item",
-                    "resync": "Refresh tagged HomeBox items and clean up links"
+                    "resync": "Refresh tagged HomeBox items and clean up links",
+                    "settings": "Settings"
                 }
             },
             "bulk_create_hb_items_from_area": {
@@ -134,6 +135,15 @@
                 "title": "Select link to remove",
                 "data": {
                     "ha_device_id": "Linked Home Assistant device"
+                }
+            },
+            "settings": {
+                "title": "Settings",
+                "data": {
+                    "enable_discovery": "Show unlinked HomeBox items as discovered devices"
+                },
+                "data_description": {
+                    "enable_discovery": "When off, no discovery cards are created and pending ones are dismissed. You can still link items from this menu."
                 }
             }
         },

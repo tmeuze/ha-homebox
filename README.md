@@ -152,6 +152,8 @@ automation:
 
 ## Linking Workflow
 
+Items tagged `HomeAssistant` that aren't linked yet show up as discovered devices in Home Assistant. If you'd rather not see those cards, open the integration options, choose **Settings**, and turn off **Show unlinked HomeBox items as discovered devices**. Pending cards are dismissed, and you can still link items from the options menu.
+
 From HomeBox integration options:
 
 1. `Link HA device`: choose an unlinked tagged HomeBox item, then choose a HA device.

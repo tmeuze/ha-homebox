@@ -82,7 +82,8 @@
                     "create_hb_item_from_ha_device": "HomeBox-Element aus Home Assistant-Gerät erstellen und verknüpfen",
                     "bulk_create_hb_items_from_area": "HomeBox-Elemente aus Bereich gesammelt erstellen",
                     "unlink_ha_device": "Verknüpfung zwischen Home Assistant-Gerät und HomeBox-Element aufheben",
-                    "resync": "Getaggte HomeBox-Elemente aktualisieren und Verknüpfungen bereinigen"
+                    "resync": "Getaggte HomeBox-Elemente aktualisieren und Verknüpfungen bereinigen",
+                    "settings": "Einstellungen"
                 }
             },
             "bulk_create_hb_items_from_area": {
@@ -134,6 +135,15 @@
                 "title": "Zu entfernende Verknüpfung auswählen",
                 "data": {
                     "ha_device_id": "Verknüpftes Home Assistant-Gerät"
+                }
+            },
+            "settings": {
+                "title": "Einstellungen",
+                "data": {
+                    "enable_discovery": "Verknüpfbare HomeBox-Artikel als entdeckt anzeigen"
+                },
+                "data_description": {
+                    "enable_discovery": "Wenn deaktiviert, werden keine Entdeckungen angelegt und ausstehende verworfen. Artikel lassen sich weiterhin über dieses Menü verknüpfen."
                 }
             }
         },
