@@ -44,6 +44,7 @@ from .api import (
 )
 from .const import (
     CONF_AREA,
+    CONF_ENABLE_DISCOVERY,
     CONF_HA_DEVICE_ID,
     CONF_HB_ITEM_DESCRIPTION,
     CONF_HB_ITEM_IMAGE_URL,
@@ -52,6 +53,7 @@ from .const import (
     CONF_HB_ITEM_NAME,
     CONF_HB_ITEM_PURCHASE_PRICE,
     CONF_HB_ITEM_SERIAL_NUMBER,
+    DEFAULT_ENABLE_DISCOVERY,
     DEFAULT_NAME,
     DOMAIN,
 )
@@ -432,7 +434,29 @@ class HomeBoxOptionsFlow(OptionsFlowWithConfigEntry):
                 "bulk_create_hb_items_from_area",
                 "unlink_ha_device",
                 "resync",
+                "settings",
             ],
+        )
+
+    async def async_step_settings(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Edit integration settings."""
+        if user_input is not None:
+            self.options[CONF_ENABLE_DISCOVERY] = user_input[CONF_ENABLE_DISCOVERY]
+            return self.async_create_entry(title="", data=self.options)
+        return self.async_show_form(
+            step_id="settings",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_ENABLE_DISCOVERY,
+                        default=self.options.get(
+                            CONF_ENABLE_DISCOVERY, DEFAULT_ENABLE_DISCOVERY
+                        ),
+                    ): selector.BooleanSelector()
+                }
+            ),
         )
 
     async def async_step_bulk_create_hb_items_from_area(

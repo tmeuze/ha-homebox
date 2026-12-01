@@ -23,7 +23,12 @@ from .battery_forecast import (
     LinkedBatteryForecast,
     async_collect_linked_battery_forecasts,
 )
-from .const import DEFAULT_POLL_INTERVAL, DOMAIN
+from .const import (
+    CONF_ENABLE_DISCOVERY,
+    DEFAULT_ENABLE_DISCOVERY,
+    DEFAULT_POLL_INTERVAL,
+    DOMAIN,
+)
 from .linking import (
     HomeBoxTaggedItem,
     async_sync_ha_areas_to_hb_locations,
@@ -174,6 +179,11 @@ class HomeBoxDataUpdateCoordinator(DataUpdateCoordinator[HomeBoxStatistics]):
         self, unlinked_hb_items: list[HomeBoxTaggedItem]
     ) -> None:
         """Create integration-discovery prompts for unlinked HomeBox items."""
+        if not self.config_entry.options.get(
+            CONF_ENABLE_DISCOVERY, DEFAULT_ENABLE_DISCOVERY
+        ):
+            self._async_abort_linking_discovery_flows()
+            return
         for hb_item in unlinked_hb_items:
             discovery_flow.async_create_flow(
                 self.hass,
@@ -185,3 +195,15 @@ class HomeBoxDataUpdateCoordinator(DataUpdateCoordinator[HomeBoxStatistics]):
                     "hb_item_name": hb_item.name,
                 },
             )
+
+    def _async_abort_linking_discovery_flows(self) -> None:
+        """Dismiss this entry's pending discovery prompts."""
+        flow_manager = self.hass.config_entries.flow
+        prefix = f"{self.config_entry.entry_id}:"
+        for flow in flow_manager.async_progress_by_handler(
+            DOMAIN,
+            include_uninitialized=True,
+            match_context={"source": SOURCE_INTEGRATION_DISCOVERY},
+        ):
+            if str(flow["context"].get("unique_id", "")).startswith(prefix):
+                flow_manager.async_abort(flow["flow_id"])

@@ -32,3 +32,6 @@ LINK_BACKLINK_FIELD_NAME = "Home Assistant Device URL"
 
 API_BASE_PATH = "/api"
 DEFAULT_POLL_INTERVAL = timedelta(days=1)
+
+CONF_ENABLE_DISCOVERY = "enable_discovery"
+DEFAULT_ENABLE_DISCOVERY = True
