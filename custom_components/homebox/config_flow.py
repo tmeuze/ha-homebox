@@ -994,6 +994,40 @@ async def _async_create_and_link_hb_item_from_ha_device(
                 )
 
 
+async def async_create_item_from_ha_device(
+    hass: HomeAssistant,
+    config_entry: ConfigEntry,
+    ha_device_id: str,
+    *,
+    name: str | None,
+    description: str | None,
+    purchase_price: float,
+    image_url: str,
+) -> _CreateAndLinkResult:
+    """Create and link an item using the device's details, with optional overrides."""
+    ha_device = dr.async_get(hass).async_get(ha_device_id)
+    if ha_device is None:
+        return _CreateAndLinkResult(None, None, "missing_ha_device", None)
+    defaults = _build_hb_item_draft_defaults(hass, ha_device)
+    return await _async_create_and_link_hb_item_from_ha_device(
+        hass,
+        config_entry,
+        ha_device_id,
+        {
+            CONF_HB_ITEM_NAME: name or defaults.device_name,
+            CONF_HB_ITEM_MANUFACTURER: defaults.manufacturer,
+            CONF_HB_ITEM_MODEL_NUMBER: defaults.model_number,
+            CONF_HB_ITEM_SERIAL_NUMBER: defaults.serial_number,
+            CONF_HB_ITEM_DESCRIPTION: (
+                defaults.description if description is None else description
+            ),
+            CONF_HB_ITEM_PURCHASE_PRICE: purchase_price,
+            CONF_HB_ITEM_IMAGE_URL: image_url,
+        },
+        image_failure_is_error=False,
+    )
+
+
 def _ha_device_label(device_registry: dr.DeviceRegistry, ha_device_id: str) -> str:
     """Return human-friendly label for a HA device."""
     if ha_device := device_registry.async_get(ha_device_id):

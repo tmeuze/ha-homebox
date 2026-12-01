@@ -22,6 +22,8 @@ CONF_HB_ITEM_PURCHASE_PRICE = "hb_item_purchase_price"
 SERVICE_ADD_MAINTENANCE = "add_maintenance"
 SERVICE_DELETE_MAINTENANCE = "delete_maintenance"
 SERVICE_CLEAR_MAINTENANCE = "clear_maintenance"
+SERVICE_CREATE_ITEM_FROM_DEVICE = "create_item_from_device"
+ATTR_CONFIG_ENTRY_ID = "config_entry_id"
 
 ATTR_MAINTENANCE_NAME = "name"
 ATTR_MAINTENANCE_DESCRIPTION = "description"

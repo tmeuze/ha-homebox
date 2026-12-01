@@ -191,5 +191,25 @@
         "name": "Total value"
       }
     }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "That device no longer exists."
+    },
+    "device_is_homebox": {
+      "message": "That device belongs to the HomeBox integration itself."
+    },
+    "device_already_linked": {
+      "message": "That device is already linked to a HomeBox item."
+    },
+    "no_loaded_entry": {
+      "message": "No loaded HomeBox integration was found."
+    },
+    "config_entry_required": {
+      "message": "You have more than one HomeBox set up, so choose a HomeBox instance."
+    },
+    "create_item_failed": {
+      "message": "Creating the HomeBox item failed ({error}). See the Home Assistant log."
+    }
   }
 }

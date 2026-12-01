@@ -191,5 +191,25 @@
                 "name": "Gesamtwert"
             }
         }
+    },
+    "exceptions": {
+        "device_not_found": {
+            "message": "Dieses Gerät existiert nicht mehr."
+        },
+        "device_is_homebox": {
+            "message": "Dieses Gerät gehört zur HomeBox-Integration selbst."
+        },
+        "device_already_linked": {
+            "message": "Dieses Gerät ist bereits mit einem HomeBox-Artikel verknüpft."
+        },
+        "no_loaded_entry": {
+            "message": "Keine geladene HomeBox-Integration gefunden."
+        },
+        "config_entry_required": {
+            "message": "Es sind mehrere HomeBox-Instanzen eingerichtet. Bitte eine auswählen."
+        },
+        "create_item_failed": {
+            "message": "Der HomeBox-Artikel konnte nicht erstellt werden ({error}). Siehe Home-Assistant-Protokoll."
+        }
     }
 }
